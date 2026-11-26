@@ -54,6 +54,8 @@ def validate(text: str) -> None:
             raise ValueError("banned pattern (%s): %r" % (reason, text))
     if text != text.strip():
         raise ValueError("entry has leading/trailing whitespace")
+    if any(ord(ch) < 32 for ch in text):
+        raise ValueError("entry contains control characters")
 
 
 def main() -> int:
